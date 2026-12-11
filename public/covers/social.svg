@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#1F1638"/>
+  <circle cx="620" cy="120" r="150" fill="#FF6B6B" opacity="0.28"/>
+  <circle cx="180" cy="340" r="150" fill="#7C3AED" opacity="0.38"/>
+  <rect x="215" y="130" width="230" height="145" rx="28" fill="#7C3AED"/>
+  <circle cx="285" cy="202" r="12" fill="#FFFFFF"/>
+  <circle cx="330" cy="202" r="12" fill="#FFFFFF"/>
+  <circle cx="375" cy="202" r="12" fill="#FFFFFF"/>
+  <rect x="355" y="210" width="230" height="130" rx="28" fill="#2563EB"/>
+  <path d="M405 268 h125 M405 296 h85" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="565" cy="175" r="24" fill="#FF6B6B"/>
+  <text x="48" y="64" fill="#FECDD3" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="1.5">SOCIAL MEETUP · KBU</text>
+</svg>

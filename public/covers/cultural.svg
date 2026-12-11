@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#241438"/>
+  <circle cx="630" cy="110" r="150" fill="#FF6B6B" opacity="0.3"/>
+  <circle cx="180" cy="340" r="150" fill="#2563EB" opacity="0.3"/>
+  <circle cx="400" cy="235" r="110" fill="#331E54" stroke="#F472B6" stroke-width="3"/>
+  <path d="M400 140 L432 215 L510 235 L432 255 L400 330 L368 255 L290 235 L368 215 Z" fill="#FBBF24" opacity="0.9"/>
+  <circle cx="400" cy="235" r="28" fill="#FF6B6B"/>
+  <text x="48" y="64" fill="#FDE68A" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="1.5">CULTURAL EXCHANGE · KBU</text>
+</svg>

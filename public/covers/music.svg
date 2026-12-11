@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#18122B"/>
+  <circle cx="220" cy="150" r="150" fill="#7C3AED" opacity="0.35"/>
+  <circle cx="590" cy="320" r="150" fill="#FF6B6B" opacity="0.28"/>
+  <circle cx="395" cy="235" r="105" fill="#281F4A" stroke="#A78BFA" stroke-width="3"/>
+  <circle cx="395" cy="235" r="40" fill="#FF6B6B"/>
+  <circle cx="395" cy="235" r="12" fill="#18122B"/>
+  <rect x="525" y="140" width="16" height="140" rx="8" fill="#60A5FA"/>
+  <circle cx="515" cy="285" r="26" fill="#60A5FA"/>
+  <path d="M535 140 L605 120 L605 152 L535 172 Z" fill="#60A5FA"/>
+  <text x="48" y="64" fill="#DDD6FE" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="1.5">MUSIC &amp; ACOUSTIC · KBU</text>
+</svg>

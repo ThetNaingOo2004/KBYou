@@ -1,0 +1,60 @@
+{
+  "name": "kbyou",
+  "private": true,
+  "version": "1.0.0",
+  "description": "KBYOU (Keep Bonding With You) — More Than Classmates. University activity discovery & buddy matching platform for KBU.",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:electron": "tsc -b && vite build --base=./",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "app": "npm run build:electron && electron .",
+    "app:dev": "node scripts/dev-desktop.mjs",
+    "app:pack": "npm run build:electron && electron-builder --win dir",
+    "app:exe": "npm run build:electron && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.kbyou.app",
+    "productName": "KBYOU",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "dir"
+      ],
+      "icon": "build/icon.ico"
+    }
+  },
+  "dependencies": {
+    "@googlemaps/js-api-loader": "^1.16.8",
+    "@supabase/supabase-js": "^2.49.4",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.14.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/google.maps": "^3.58.1",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}

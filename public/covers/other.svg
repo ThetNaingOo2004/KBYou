@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#1A162F"/>
+  <circle cx="640" cy="320" r="150" fill="#7C3AED" opacity="0.35"/>
+  <circle cx="170" cy="120" r="130" fill="#2563EB" opacity="0.3"/>
+  <rect x="240" y="140" width="320" height="190" rx="32" fill="#29224D" stroke="#A78BFA" stroke-width="2.5"/>
+  <circle cx="330" cy="235" r="42" fill="#7C3AED"/>
+  <circle cx="400" cy="235" r="42" fill="#2563EB" opacity="0.9"/>
+  <circle cx="470" cy="235" r="42" fill="#FF6B6B" opacity="0.9"/>
+  <text x="48" y="64" fill="#E9D5FF" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="1.5">CAMPUS COMMUNITY · KBU</text>
+</svg>

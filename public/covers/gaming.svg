@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#131126"/>
+  <circle cx="170" cy="110" r="130" fill="#2563EB" opacity="0.35"/>
+  <circle cx="640" cy="340" r="160" fill="#7C3AED" opacity="0.35"/>
+  <rect x="210" y="125" width="380" height="210" rx="44" fill="#1E1B3A" stroke="#60A5FA" stroke-width="3"/>
+  <path d="M295 230 h50 M320 205 v50" stroke="#A78BFA" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="475" cy="205" r="14" fill="#FF6B6B"/>
+  <circle cx="515" cy="230" r="14" fill="#38BDF8"/>
+  <circle cx="475" cy="255" r="14" fill="#34D399"/>
+  <circle cx="435" cy="230" r="14" fill="#FBBF24"/>
+  <rect x="372" y="218" width="44" height="14" rx="7" fill="#4C1D95"/>
+  <text x="48" y="64" fill="#BFDBFE" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="1.5">GAMING &amp; STRATEGY · KBU</text>
+</svg>
