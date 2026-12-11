@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Award, Ban, KeyRound, Moon, Save, Sun } from 'lucide-react';
 import { AppShell } from '../components/layout/AppShell';
 import {
@@ -27,9 +28,11 @@ import type {
 import { tr, translateFaculty } from '../utils/i18n';
 
 export function SettingsPage() {
-  const { user, comfortPrefs, organizer, refreshAccount } = useAuth();
+  const { user, comfortPrefs, organizer, refreshAccount, isPasswordRecovery, clearPasswordRecovery } = useAuth();
   const { theme, toggleTheme, lang, setLang } = useTheme();
   const { showToast } = useToast();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const showRecoveryNotice = isPasswordRecovery || searchParams.get('recovery') === '1';
 
   const [prefsDraft, setPrefsDraft] = useState<ComfortPrefsDraft>({
     interests: (comfortPrefs?.interests as ActivityCategory[]) ?? [],
@@ -147,6 +150,12 @@ export function SettingsPage() {
     try {
       await updatePassword(newPassword);
       setNewPassword('');
+      clearPasswordRecovery();
+      if (searchParams.get('recovery') === '1') {
+        const next = new URLSearchParams(searchParams);
+        next.delete('recovery');
+        setSearchParams(next, { replace: true });
+      }
       showToast(
         lang === 'th' ? 'อัปเดตรหัสผ่านเรียบร้อยแล้ว!' : 'Password updated successfully!',
         'success'
@@ -382,6 +391,13 @@ export function SettingsPage() {
               {lang === 'th' ? 'ความปลอดภัยของบัญชี' : 'Account Security'}
             </h2>
           </div>
+          {showRecoveryNotice && (
+            <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
+              {lang === 'th'
+                ? 'ยืนยันการกู้คืนรหัสผ่านแล้ว กรุณากรอกรหัสผ่านใหม่ของคุณด้านล่าง'
+                : 'Recovery link verified — enter your new password below to finish resetting your account.'}
+            </div>
+          )}
           <form onSubmit={handleChangePassword} className="flex flex-wrap gap-3">
             <input
               type="password"

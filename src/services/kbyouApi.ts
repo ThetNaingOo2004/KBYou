@@ -40,6 +40,18 @@ export async function signInWithEmail(email: string, password: string) {
   return data;
 }
 
+function getAuthRedirectUrl(path: string): string | undefined {
+  const configuredSite = (
+    import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined
+  )?.trim();
+  const origin =
+    typeof window !== 'undefined' && window.location.origin.startsWith('http')
+      ? window.location.origin
+      : configuredSite;
+  if (!origin) return undefined;
+  return `${origin.replace(/\/+$/, '')}${path}`;
+}
+
 export async function signUpWithEmail(params: {
   email: string;
   password: string;
@@ -47,8 +59,7 @@ export async function signUpWithEmail(params: {
   memberType: MemberType;
 }) {
   const supabase = getSupabase();
-  const redirectTo =
-    typeof window !== 'undefined' ? `${window.location.origin}/auth` : undefined;
+  const redirectTo = getAuthRedirectUrl('/auth');
   const { data, error } = await supabase.auth.signUp({
     email: params.email.trim(),
     password: params.password,
@@ -66,17 +77,20 @@ export async function signUpWithEmail(params: {
 
 export async function resendVerificationEmail(email: string) {
   const supabase = getSupabase();
+  const redirectTo = getAuthRedirectUrl('/auth');
   const { error } = await supabase.auth.resend({
     type: 'signup',
     email: email.trim(),
+    options: {
+      emailRedirectTo: redirectTo,
+    },
   });
   if (error) throw extractError(error, 'Failed to resend verification email');
 }
 
 export async function sendPasswordRecovery(email: string) {
   const supabase = getSupabase();
-  const redirectTo =
-    typeof window !== 'undefined' ? `${window.location.origin}/settings` : undefined;
+  const redirectTo = getAuthRedirectUrl('/settings?recovery=1');
   const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
     redirectTo,
   });

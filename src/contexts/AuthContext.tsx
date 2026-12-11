@@ -14,6 +14,9 @@ import type { AppRole, ComfortPrefs, Organizer, Profile } from '../types/kbyou';
 
 interface AuthContextValue {
   loading: boolean;
+  accountLoading: boolean;
+  isPasswordRecovery: boolean;
+  clearPasswordRecovery: () => void;
   session: Session | null;
   user: User | null;
   profile: Profile | null;
@@ -31,6 +34,8 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
+  const [accountLoading, setAccountLoading] = useState(false);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [roles, setRoles] = useState<AppRole[]>([]);
@@ -38,6 +43,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [organizer, setOrganizer] = useState<Organizer | null>(null);
 
   const loadAccount = useCallback(async (userId: string) => {
+    setAccountLoading(true);
     try {
       const ctx = await fetchMyAccountContext(userId);
       setProfile(ctx.profile);
@@ -46,6 +52,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setOrganizer(ctx.organizer);
     } catch (err) {
       console.error('Failed to load KBYOU account context:', err);
+    } finally {
+      setAccountLoading(false);
     }
   }, []);
 
@@ -67,8 +75,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (mounted) setLoading(false);
     });
 
-    const { data: subscription } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: subscription } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (!mounted) return;
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsPasswordRecovery(true);
+      }
       setSession(nextSession);
       if (nextSession?.user) {
         void loadAccount(nextSession.user.id);
@@ -77,6 +88,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setRoles([]);
         setComfortPrefs(null);
         setOrganizer(null);
+        setAccountLoading(false);
       }
     });
 
@@ -92,6 +104,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [session?.user?.id, loadAccount]);
 
+  const clearPasswordRecovery = useCallback(() => {
+    setIsPasswordRecovery(false);
+  }, []);
+
   const signOut = useCallback(async () => {
     await signOutUser();
     setSession(null);
@@ -99,6 +115,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setRoles([]);
     setComfortPrefs(null);
     setOrganizer(null);
+    setIsPasswordRecovery(false);
   }, []);
 
   const value = useMemo<AuthContextValue>(() => {
@@ -111,6 +128,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     return {
       loading,
+      accountLoading,
+      isPasswordRecovery,
+      clearPasswordRecovery,
       session,
       user: session?.user ?? null,
       profile,
@@ -123,7 +143,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       refreshAccount,
       signOut,
     };
-  }, [loading, session, profile, roles, comfortPrefs, organizer, refreshAccount, signOut]);
+  }, [
+    loading,
+    accountLoading,
+    isPasswordRecovery,
+    clearPasswordRecovery,
+    session,
+    profile,
+    roles,
+    comfortPrefs,
+    organizer,
+    refreshAccount,
+    signOut,
+  ]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

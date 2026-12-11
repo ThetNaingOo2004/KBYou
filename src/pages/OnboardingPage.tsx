@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Sparkles, Upload } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -69,6 +69,28 @@ export function OnboardingPage() {
     beginner_friendly_only: comfortPrefs?.beginner_friendly_only ?? true,
     join_mode: (comfortPrefs?.join_mode as JoinMode) ?? 'open_to_buddy',
   });
+
+  useEffect(() => {
+    if (!profile) return;
+    if (profile.display_name && !fullName) {
+      setFullName(profile.display_name);
+    }
+    if (profile.avatar_url) {
+      setAvatarUrl(profile.avatar_url);
+    }
+    if (profile.faculty) {
+      setFaculty(profile.faculty);
+    }
+    if (profile.academic_year) {
+      setAcademicYear(profile.academic_year);
+    }
+    if (profile.member_type) {
+      setMemberType(profile.member_type as MemberType);
+    }
+    if (profile.ui_lang) {
+      setUiLang(profile.ui_lang as UiLang);
+    }
+  }, [profile]);
 
   if (!user) return null;
 

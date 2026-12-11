@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
   CheckCircle2,
@@ -8,6 +8,8 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react';
+import { PageLoadingScreen } from '../components/ui/LoadingSkeleton';
+import { WinterAtmosphere } from '../components/visual/WinterAtmosphere';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { useToast } from '../contexts/ToastContext';
@@ -19,12 +21,11 @@ import {
 } from '../services/kbyouApi';
 import { QUICK_SIGNIN_ACCOUNTS, type MemberType } from '../types/kbyou';
 import { translateMemberType } from '../utils/i18n';
-import { WinterAtmosphere } from '../components/visual/WinterAtmosphere';
 
 type AuthMode = 'signin' | 'signup' | 'recovery';
 
 export function AuthPage() {
-  const { user, profile } = useAuth();
+  const { user, profile, loading, accountLoading } = useAuth();
   const { lang, setLang } = useTheme();
   const { showToast } = useToast();
   const navigate = useNavigate();
@@ -37,9 +38,38 @@ export function AuthPage() {
   const [fullName, setFullName] = useState('');
   const [memberType, setMemberType] = useState<MemberType>('student');
   const [submitting, setSubmitting] = useState(false);
+  const [resending, setResending] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [pendingVerifyEmail, setPendingVerifyEmail] = useState<string | null>(null);
   const [recoverySent, setRecoverySent] = useState(false);
+
+  // Surface Supabase auth redirect errors (e.g. expired confirmation or OTP links) cleanly
+  useEffect(() => {
+    const queryParams = new URLSearchParams(location.search);
+    const hashParams = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const authErr =
+      queryParams.get('error_description') ||
+      hashParams.get('error_description') ||
+      queryParams.get('error') ||
+      hashParams.get('error');
+
+    if (authErr) {
+      setErrorMsg(authErr.replace(/\+/g, ' '));
+      window.history.replaceState({}, '', location.pathname);
+    }
+  }, [location.pathname, location.search, location.hash]);
+
+  if (loading || (user && accountLoading)) {
+    return (
+      <PageLoadingScreen
+        label={
+          lang === 'th'
+            ? 'กำลังตรวจสอบสถานะบัญชี KBYOU...'
+            : 'Verifying your KBYOU session...'
+        }
+      />
+    );
+  }
 
   if (user) {
     if (profile && !profile.onboarding_completed) {
@@ -113,6 +143,28 @@ export function AuthPage() {
       setErrorMsg(err instanceof Error ? err.message : 'Authentication failed');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (!pendingVerifyEmail || resending) return;
+    setErrorMsg(null);
+    setResending(true);
+    try {
+      await resendVerificationEmail(pendingVerifyEmail);
+      showToast(
+        lang === 'th'
+          ? 'ส่งลิงก์ยืนยันตัวตนไปยังอีเมลของคุณอีกครั้งแล้ว'
+          : 'Confirmation link re-sent to your inbox!',
+        'success'
+      );
+    } catch (err) {
+      const msg =
+        err instanceof Error ? err.message : 'Could not resend verification email';
+      setErrorMsg(msg);
+      showToast(msg, 'error');
+    } finally {
+      setResending(false);
     }
   };
 
@@ -283,10 +335,17 @@ export function AuthPage() {
                 <div className="flex flex-wrap justify-center gap-3 pt-2">
                   <button
                     type="button"
-                    onClick={() => void resendVerificationEmail(pendingVerifyEmail)}
-                    className="rounded-xl border border-[#E5E2F0] px-4 py-2 text-sm font-semibold hover:bg-slate-50 dark:border-[#2C2746] dark:hover:bg-[#1E1A33]"
+                    disabled={resending}
+                    onClick={() => void handleResendVerification()}
+                    className="rounded-xl border border-[#E5E2F0] px-4 py-2 text-sm font-semibold hover:bg-slate-50 disabled:opacity-60 dark:border-[#2C2746] dark:hover:bg-[#1E1A33]"
                   >
-                    {lang === 'th' ? 'ส่งอีเมลยืนยันอีกครั้ง' : 'Resend Confirmation Email'}
+                    {resending
+                      ? lang === 'th'
+                        ? 'กำลังส่ง...'
+                        : 'Sending...'
+                      : lang === 'th'
+                        ? 'ส่งอีเมลยืนยันอีกครั้ง'
+                        : 'Resend Confirmation Email'}
                   </button>
                   <button
                     type="button"
